@@ -1,0 +1,11 @@
+{
+  "default_context_limit": 128000,
+  "daily_budget_usd": 1.0,
+  "models": {
+    "nvidia/nemotron-3.5-lightning:free": {
+      "context_limit": 128000,
+      "input_per_1m": 0.0,
+      "output_per_1m": 0.0
+    }
+  }
+}
