@@ -1,0 +1,153 @@
+﻿Q1: What is the status of order ORD-101?
+A1: Order **ORDÔÇæ101** has been **Shipped**. Its total amount isÔÇ»$2,500.
+
+Q2: Who is customer CUST-1 and what is their tier?
+A2: Customer **CUSTÔÇæ1** is **Arun**, and their membership tier is **Gold**.
+
+Q3: Calculate a 15% discount on 2000.
+A3: A 15% discount onÔÇ»2000 reduces the price by **$300**, bringing the final amount to **$1700**.
+
+Q4: Check order ORD-102 status for me.
+A4: The order **ORDÔÇæ102** is currently **Processing** with a total amount of **$1,200**.
+
+Q5: Explain asyncio semaphore in one sentence.
+A5: An asyncioÔÇ»Semaphore is a synchronization primitive that limits the number of concurrent coroutines accessing a shared resource, allowing you to control the maximum parallelism of asynchronous tasks.
+
+=== BONUS: VAGUE DESCRIPTION DEMO ===
+Vague tool call: [{'id': 'call_vague_1', 'type': 'function', 'function': {'name': 'calculate_discount', 'arguments': '{"amount": 101, "percent": 0}'}}]
+Fix: Specify exact domain, inputs, and return schema in each tool description.
+
+=== FULL MESSAGE LIST (5 QUESTIONS) ===
+[
+  [
+    {
+      "role": "user",
+      "content": "What is the status of order ORD-101?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call-62ad1b0b-6b85-413c-a937-15c6ce9e2fb0",
+          "type": "function",
+          "function": {
+            "name": "get_order_status",
+            "arguments": "{\"order_id\": \"ORD-101\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call-62ad1b0b-6b85-413c-a937-15c6ce9e2fb0",
+      "content": "{\"order_id\": \"ORD-101\", \"customer_id\": \"CUST-1\", \"status\": \"Shipped\", \"total\": 2500}"
+    },
+    {
+      "role": "assistant",
+      "content": "Order **ORD\u2011101** has been **Shipped**. Its total amount is\u202f$2,500.",
+      "tool_calls": null
+    }
+  ],
+  [
+    {
+      "role": "user",
+      "content": "Who is customer CUST-1 and what is their tier?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call-cc3636c3-48be-49ad-99bd-0363b395abf3",
+          "type": "function",
+          "function": {
+            "name": "get_customer",
+            "arguments": "{\"customer_id\": \"CUST-1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call-cc3636c3-48be-49ad-99bd-0363b395abf3",
+      "content": "{\"customer_id\": \"CUST-1\", \"name\": \"Arun\", \"tier\": \"Gold\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Customer **CUST\u20111** is **Arun**, and their membership tier is **Gold**.",
+      "tool_calls": null
+    }
+  ],
+  [
+    {
+      "role": "user",
+      "content": "Calculate a 15% discount on 2000."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call-e8bb38c6-4b3b-4cbe-a1d1-5074a80caa2b",
+          "type": "function",
+          "function": {
+            "name": "calculate_discount",
+            "arguments": "{\"amount\": 2000, \"percent\": 15}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call-e8bb38c6-4b3b-4cbe-a1d1-5074a80caa2b",
+      "content": "{\"amount\": 2000, \"percent\": 15, \"discount_amount\": 300.0, \"final_amount\": 1700.0}"
+    },
+    {
+      "role": "assistant",
+      "content": "A 15% discount on\u202f2000 reduces the price by **$300**, bringing the final amount to **$1700**.",
+      "tool_calls": null
+    }
+  ],
+  [
+    {
+      "role": "user",
+      "content": "Check order ORD-102 status for me."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call-c9268789-92ed-4549-84a4-242e02f4bb57",
+          "type": "function",
+          "function": {
+            "name": "get_order_status",
+            "arguments": "{\"order_id\": \"ORD-102\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call-c9268789-92ed-4549-84a4-242e02f4bb57",
+      "content": "{\"order_id\": \"ORD-102\", \"customer_id\": \"CUST-2\", \"status\": \"Processing\", \"total\": 1200}"
+    },
+    {
+      "role": "assistant",
+      "content": "The order **ORD\u2011102** is currently **Processing** with a total amount of **$1,200**.",
+      "tool_calls": null
+    }
+  ],
+  [
+    {
+      "role": "user",
+      "content": "Explain asyncio semaphore in one sentence."
+    },
+    {
+      "role": "assistant",
+      "content": "An asyncio\u202fSemaphore is a synchronization primitive that limits the number of concurrent coroutines accessing a shared resource, allowing you to control the maximum parallelism of asynchronous tasks.",
+      "tool_calls": null
+    }
+  ]
+]
