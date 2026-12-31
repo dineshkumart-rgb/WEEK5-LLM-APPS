@@ -1,4 +1,4 @@
-﻿name: Pytest Suite
+name: Pytest Suite
 
 on:
   push:
@@ -19,5 +19,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install fastapi httpx pytest pytest-cov pydantic-settings
       - name: Run pytest with coverage
+        env:
+          PYTHONPATH: .
         run: |
-          python -m pytest -v --cov=week5_day4_2nd_half_task2_testclient --cov-report=term-missing .\test_week5_day4_2nd_half_task2_testclient.py
+          python -m pytest -v --cov=week5_day4_2nd_half_task2_testclient --cov-report=term-missing
